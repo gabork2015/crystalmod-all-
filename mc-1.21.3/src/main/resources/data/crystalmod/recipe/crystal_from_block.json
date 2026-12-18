@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crystalmod:crystal_block"
+  ],
+  "result": {
+    "id": "crystalmod:crystal",
+    "count": 9
+  }
+}

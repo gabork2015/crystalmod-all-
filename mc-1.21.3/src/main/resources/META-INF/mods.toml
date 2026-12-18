@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[53,)"
+license="MIT"
+
+[[mods]]
+modId="crystalmod"
+version="1.0.0"
+displayName="Crystal Mod"
+description='''
+Adds crystals, crystal ore, a crystal sword, tools and armor.
+'''
+
+[[dependencies.crystalmod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[53,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.crystalmod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21.3,1.22)"
+    ordering="NONE"
+    side="BOTH"

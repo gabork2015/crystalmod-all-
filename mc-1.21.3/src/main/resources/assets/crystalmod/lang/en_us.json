@@ -1,0 +1,15 @@
+{
+  "itemGroup.crystalmod": "Crystal Mod",
+  "item.crystalmod.crystal": "Crystal",
+  "item.crystalmod.crystal_sword": "Crystal Sword",
+  "item.crystalmod.crystal_pickaxe": "Crystal Pickaxe",
+  "item.crystalmod.crystal_axe": "Crystal Axe",
+  "item.crystalmod.crystal_shovel": "Crystal Shovel",
+  "item.crystalmod.crystal_hoe": "Crystal Hoe",
+  "item.crystalmod.crystal_helmet": "Crystal Helmet",
+  "item.crystalmod.crystal_chestplate": "Crystal Chestplate",
+  "item.crystalmod.crystal_leggings": "Crystal Leggings",
+  "item.crystalmod.crystal_boots": "Crystal Boots",
+  "block.crystalmod.crystal_block": "Block of Crystal",
+  "block.crystalmod.crystal_ore": "Crystal Ore"
+}
