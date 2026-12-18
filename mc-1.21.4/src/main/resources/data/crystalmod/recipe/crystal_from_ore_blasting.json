@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "crystalmod:crystal_ore",
+  "result": {
+    "id": "crystalmod:crystal"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}
