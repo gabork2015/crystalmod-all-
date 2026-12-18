@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CC",
+    "CS",
+    " S"
+  ],
+  "key": {
+    "C": "crystalmod:crystal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "crystalmod:crystal_axe",
+    "count": 1
+  }
+}
