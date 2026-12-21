@@ -10,10 +10,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        folder: [mc-1.21.3, mc-1.21.4]
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +19,6 @@ jobs:
           java-version: 21
 
       - name: Find the latest Forge for this Minecraft version
-        working-directory: ${{ matrix.folder }}
         run: |
           MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
           echo "Minecraft $MC"
@@ -59,39 +54,14 @@ jobs:
           gradle-version: 9.3.0
 
       - name: Build
-        working-directory: ${{ matrix.folder }}
         run: gradle build --no-daemon
 
-      - name: Keep the jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: jar-${{ matrix.folder }}
-          path: ${{ matrix.folder }}/build/libs/*.jar
-
-  release:
-    needs: build
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Get the jars
-        uses: actions/download-artifact@v4
-        with:
-          pattern: jar-*
-          path: jars
-          merge-multiple: true
-
-      - name: Publish one release per Minecraft version
+      - name: Publish the jar as its own release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ls -l jars
-          gh release delete latest -y --cleanup-tag -R "${{ github.repository }}" || true
-          for v in 1.21.3 1.21.4; do
-            jar=$(ls jars/crystalmod-mc$v-*.jar 2>/dev/null | head -1)
-            if [ -n "$jar" ]; then
-              gh release delete "mc-$v" -y --cleanup-tag -R "${{ github.repository }}" || true
-              gh release create "mc-$v" "$jar" -R "${{ github.repository }}" --target "${{ github.sha }}" --title "Crystal Mod for Minecraft $v" --notes "For Minecraft $v with Forge $v. Put the jar in your mods folder."
-            else
-              echo "No jar for $v (its build failed)"
-            fi
-          done
+          MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
+          JAR=$(ls build/libs/*.jar | head -1)
+          echo "Publishing $JAR for Minecraft $MC"
+          gh release delete "mc-$MC" -y --cleanup-tag || true
+          gh release create "mc-$MC" "$JAR" --target "$GITHUB_SHA" --title "Crystal Mod for Minecraft $MC" --notes "For Minecraft $MC with Forge $MC. Put the jar in your mods folder."
