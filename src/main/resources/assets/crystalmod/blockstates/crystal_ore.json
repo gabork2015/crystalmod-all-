@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "crystalmod:block/crystal_ore"
+    }
+  }
+}
